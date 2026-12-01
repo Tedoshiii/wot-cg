@@ -1,5 +1,16 @@
 # Issue form for the WoT Adopters page (https://w3c.github.io/wot-cg/adopters/).
 # Syntax: https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/syntax-for-issue-forms
+#
+# The fields map to an entry in Adopters/data/ so a script can turn an issue into a YAML entry:
+#   Section       -> the data file (Industry: industry.yaml, Research: research.yaml,
+#                    Standard development organization: standard-development-organizations.yaml,
+#                    Open-source project: open-source.yaml)
+#   Solutions, Contributions, Projects -> the list with the same name; each line "Name: description"
+#                    becomes { title, description }
+#   Sources       -> sources; each line "Label: link" becomes { label, link } (split before "http")
+#   Meetups       -> meetups; take the number from a Meetups README link (#meetup-<n>), or find the
+#                    meetup whose metadata.yaml has that youtube_url
+# In the issue body each field appears as "### <label>" followed by the answer, or "_No response_".
 name: Become a WoT adopter
 description: Get your company, organization or project listed on the WoT Adopters page.
 title: "[Adopter]: "
@@ -44,35 +55,34 @@ body:
   - type: textarea
     id: solutions
     attributes:
-      label: Solutions
+      label: Solutions (companies only)
       description: |
-        Companies only. Products, services or platforms that use WoT, one per line. Add a short description after a colon if useful.
+        Commercial products, services or platforms that use WoT. One per line, written as `Name: short description`.
       placeholder: |
-        Product9000: WoT specific gateway
-        Sensor3000: Temperature sensor with LoRaWAN connectivity
+        Product9000: Gateway that onboards devices from their Thing Descriptions
+        Sensor3000: Temperature sensor that ships with a Thing Description
     validations:
       required: false
 
   - type: textarea
     id: contributions
     attributes:
-      label: Contributions
+      label: Contributions (companies only)
       description: |
-        Companies only. Work given to the WoT ecosystem, such as open-source code, specifications or test implementations, one per line.
+        Work you give to the WoT ecosystem, such as open-source code or specifications. One per line, written as `Name: short description`.
       placeholder: |
-        node-wot
-        Thing Model Catalog
+        Example Library: Open-source WoT library for embedded devices
     validations:
       required: false
 
   - type: textarea
     id: projects
     attributes:
-      label: Projects
+      label: Projects (research, standard development organizations and open source only)
       description: |
-        Research, standard development organizations and open-source projects. How you use WoT, one per line.
+        How you use WoT. One per line, written as `Name: short description`.
       placeholder: |
-        WoT digital twin ontology
+        Example Project: Digital twins described with WoT Thing Models
     validations:
       required: false
 
@@ -81,9 +91,10 @@ body:
     attributes:
       label: Sources
       description: |
-        Public links that show your WoT use, such as documentation, a repository, a blog post, a paper or a press release.
+        Public links that show your WoT use, such as a product page, documentation, a repository, a blog post, a paper or a press release. One per line, written as `Label: link`.
       placeholder: |
-        https://
+        Product9000 product page: https://example.com/product9000
+        Example Library repository: https://github.com/example/example-library
     validations:
       required: true
 
@@ -95,7 +106,7 @@ body:
         If you presented at a WoT CG meetup, a link to it, one per line. Use the YouTube recording, or the meetup's entry in the [Meetups README](https://github.com/w3c-cg/wot-cg/tree/main/Meetups) if there is no recording.
       placeholder: |
         https://www.youtube.com/watch?v=...
-        https://github.com/w3c-cg/wot-cg/tree/main/Meetups#meetup-29
+        https://github.com/w3c-cg/wot-cg/tree/main/Meetups#meetup-<number>
     validations:
       required: false
 
@@ -105,7 +116,7 @@ body:
       label: Logo (full color)
       description: Drag an image file here, or paste a link to one. SVG, or PNG with a transparent background. Only add a logo you are allowed to share.
     validations:
-      required: false
+      required: true
 
   - type: textarea
     id: logo-white
@@ -113,7 +124,7 @@ body:
       label: Logo (white)
       description: For dark backgrounds. Drag an image file here, or paste a link to one. SVG, or PNG with a transparent background.
     validations:
-      required: false
+      required: true
 
   - type: checkboxes
     id: consent
