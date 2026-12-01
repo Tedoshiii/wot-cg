@@ -25,6 +25,7 @@
       link: https://www.siemens.com/global/en/products/buildings/building-management/desigo-cc.html
     - label: Siemens press release on IoT interoperability with Microsoft
       link: https://press.siemens.com/global/en/pressrelease/siemens-enters-collaboration-microsoft-enhance-iot-interoperability-buildings
+  verified: 2026-12
 
 - name: Microsoft
   solutions:
@@ -47,6 +48,7 @@
       link: https://github.com/opcfoundation/ua-edgetranslator
     - label: TPAC 2024 WoT adoption demos
       link: https://www.w3.org/2024/09/TPAC/demo-wot-summary.html
+  verified: 2026-12
 
 - name: Bosch (Bosch.IO)
   contributions:
@@ -56,6 +58,7 @@
   sources:
     - label: Eclipse Ditto announcement of the WoT integration
       link: https://eclipse.dev/ditto/2022-03-03-wot-integration.html
+  verified: 2026-12
 
 - name: Deutsche Telekom
   solutions:
@@ -74,6 +77,7 @@
       link: https://eclipse.dev/lmos/docs/getting_started/kotlin_sdk/
     - label: kotlin-wot repository on GitHub
       link: https://github.com/eclipse-thingweb/kotlin-wot
+  verified: 2026-12
 
 - name: Hitachi
   contributions:
@@ -82,6 +86,7 @@
   sources:
     - label: node-red-nodegen repository on GitHub
       link: https://github.com/node-red/node-red-nodegen
+  verified: 2026-12
 
 - name: SICK
   solutions:
@@ -91,6 +96,7 @@
   sources:
     - label: TPAC 2024 WoT adoption demos
       link: https://www.w3.org/2024/09/TPAC/demo-wot-summary.html
+  verified: 2026-12
 
 - name: Schaeffler
   contributions:
@@ -100,6 +106,7 @@
   sources:
     - label: TPAC 2024 WoT adoption demos
       link: https://www.w3.org/2024/09/TPAC/demo-wot-summary.html
+  verified: 2026-12
 
 - name: Krellian
   solutions:
@@ -118,6 +125,7 @@
       link: https://webthings.io/blog/2025/12/19/webthings-gateway-2.0/
     - label: TPAC 2024 WoT adoption demos
       link: https://www.w3.org/2024/09/TPAC/demo-wot-summary.html
+  verified: 2026-12
 
 - name: Prosys OPC
   solutions:
@@ -127,6 +135,7 @@
   sources:
     - label: Prosys OPC UA Forge
       link: https://prosysopc.com/products/opc-ua-forge/
+  verified: 2026-12
 
 - name: beyonnex.io
   solutions:
@@ -138,6 +147,7 @@
       link: https://beyonnex.io/en/products
     - label: AWS blog on beyonnex.io's smart radiator thermostats
       link: https://aws.amazon.com/blogs/industries/boost-home-heating-efficiency-connecting-millions-of-smart-radiator-thermostats-via-aws-iot-core-for-lorawan/
+  verified: 2026-12
 
 - name: Altair
   solutions:
@@ -146,6 +156,7 @@
   sources:
     - label: Altair IoT Studio documentation
       link: https://help.altair.com/altair-iot-studio/topics/anythingdb/thing_intro.htm
+  verified: 2026-12
 
 - name: Dashjoin
   solutions:
@@ -157,12 +168,14 @@
       link: https://dashjoin.com/
     - label: djapp-wot repository on GitHub
       link: https://github.com/dashjoin/djapp-wot
+  verified: 2026-12
 
 - name: Grundfos
   contributions:
     - title: ISO Industrial Data Ontology
       description: ISO standard related to the Web of Things
   meetups: [11]
+  verified: 2026-12
 
 - name: Seam
   solutions:
@@ -172,6 +185,7 @@
   sources:
     - label: Seam
       link: https://www.seam.co/
+  verified: 2026-12
 
 - name: Takenaka
   solutions:
@@ -182,14 +196,17 @@
       link: https://www.w3.org/2023/Talks/1127-web-based-digitaltwins-ka/20231127-dt4sc-ka.pdf
     - label: W3C talk on smart cities, Apr 2024 (slides 17-18)
       link: https://www.w3.org/2024/Talks/0419-smartcities-ka/20240419-smartcities.pdf
+  verified: 2026-12
 
 - name: Bertrandt
   solutions:
     - title: WIP
+  verified: 2026-12
 
 - name: Müller-BBM
   solutions:
     - title: WIP
+  verified: 2026-12
 
 - name: archeion
   contributions:
@@ -198,3 +215,4 @@
   sources:
     - label: ZONIA-MC on NGI TrustChain
       link: https://trustchain.ngi.eu/zonia-mc/
+  verified: 2026-12

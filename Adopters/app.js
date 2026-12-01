@@ -45,14 +45,20 @@ async function loadAdopters(group) {
   return adopters.sort((a, b) => tileLabel(a.name).localeCompare(tileLabel(b.name), undefined, { sensitivity: 'base' }));
 }
 
-// "2026-11-07" -> "November 2026"
+// "2026-11" or "2026-11-07" -> "November 2026", '' if it isn't a date
+function monthYear(date) {
+  const [year, month] = String(date ?? '').trim().split('-').map(Number);
+  if (!year || !month) return '';
+  return new Date(year, month - 1).toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+}
+
 async function showLastUpdated() {
   try {
     const res = await fetch(LAST_UPDATED_FILE);
     if (!res.ok) return;
-    const [year, month] = (await res.text()).trim().split('-').map(Number);
-    if (!year || !month) return;
-    byId('updated').textContent = new Date(year, month - 1).toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+    const date = monthYear(await res.text());
+    if (!date) return;
+    byId('updated').textContent = date;
     byId('updated-note').hidden = false;
   } catch {}
 }
@@ -208,12 +214,17 @@ function openPopup(adopter, group) {
   byId('detail-logo').textContent = initials(tileLabel(adopter.name));
   byId('detail-name').textContent = adopter.name;
   byId('detail-type').textContent = GROUP_LABELS[group];
+  byId('detail-tag').textContent = adopter.kind ?? '';
+  byId('detail-tag').hidden = !adopter.kind;
 
   fillPopupList('detail-solutions', (adopter.solutions ?? []).map(createProject));
   fillPopupList('detail-contributions', (adopter.contributions ?? []).map(createProject));
   fillPopupList('detail-projects', (adopter.projects ?? []).map(createProject));
   fillPopupList('detail-meetups', (adopter.meetups ?? []).map(createMeetup));
   fillPopupList('detail-sources', (adopter.sources ?? []).map(createSource));
+  const verified = monthYear(adopter.verified);
+  byId('detail-verified').textContent = verified && `Last verified ${verified}`;
+  byId('detail-verified').hidden = !verified;
 
   hideTooltip();
   popup.showModal();

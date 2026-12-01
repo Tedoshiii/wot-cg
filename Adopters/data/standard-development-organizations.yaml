@@ -8,6 +8,7 @@
   sources:
     - label: OPC 10100-1 v1.02
       link: https://reference.opcfoundation.org/specs/OPC-10100-1/6
+  verified: 2026-12
 
 - name: Industrial Digital Twin Association (IDTA)
   projects:
@@ -16,6 +17,7 @@
   sources:
     - label: IDTA 02017 v1.1, Apr 2026
       link: https://industrialdigitaltwin.org/en/wp-content/uploads/sites/2/2026/04/IDTA-02017-1-1_Submodel_Asset-Interfaces-Description.pdf
+  verified: 2026-12
 
 - name: ECHONET Consortium
   projects:
@@ -26,3 +28,17 @@
       link: https://echonet.jp/wp/wp-content/uploads/pdf/General/Standard/web_api/ECHONET_Lite_Web_API_Specs_v1.2.0.pdf
     - label: ECHONET activities with W3C WoT
       link: https://echonet.jp/?p=30956
+  verified: 2026-12
+
+- name: Conexxus
+  projects:
+    - title: Device standards for convenience retail
+      description: WoT Thing Descriptions are used to describe device capabilities in its standards work
+  sources:
+    - label: Conexxus
+      link: https://www.conexxus.org/
+    - label: W3C blog on the WoT Working Group recharter, 2026
+      link: https://www.w3.org/blog/2026/web-of-things-working-group-recharter-new-momentum-for-iot-interoperability/
+    - label: W3C press release on WoT 1.0, Apr 2020
+      link: https://www.w3.org/2020/04/pressrelease-wot-rec.html.en
+  verified: 2026-12

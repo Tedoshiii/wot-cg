@@ -12,6 +12,7 @@
   sources:
     - label: HoloWoT paper in the ACM Digital Library
       link: https://dl.acm.org/doi/pdf/10.1145/3652620.3688243
+  verified: 2026-12
 
 - name: University of Bologna
   projects:
@@ -25,12 +26,14 @@
   sources:
     - label: "ZONIA: a Zero-Trust Oracle System for Blockchain IoT Applications (paper)"
       link: https://www.researchgate.net/publication/384929481_ZONIA_a_Zero-Trust_Oracle_System_for_Blockchain_IoT_Applications
+  verified: 2026-12
 
 - name: Universidad Politécnica de Madrid
   projects:
     - title: WoTDT ontology
       description: Ontology for describing digital twins, using WoT to describe and locate their metadata
   meetups: [16]
+  verified: 2026-12
 
 - name: University of Bremen
   projects:
@@ -40,6 +43,7 @@
   sources:
     - label: dart_wot repository on GitHub
       link: https://github.com/eclipse-thingweb/dart_wot
+  verified: 2026-12
 
 - name: University of St. Gallen
   projects:
@@ -48,6 +52,12 @@
     - title: No-code agent IDE
       description: Web-based environment where domain experts build IoT applications without code
   meetups: [7]
+  sources:
+    - label: "Towards Hypermedia Environments for Adaptive Coordination in Industrial Automation (paper, 2024)"
+      link: https://arxiv.org/pdf/2406.17816
+    - label: Domain-Expert Configuration of Hypermedia Multi-Agent Systems (paper)
+      link: https://www.alexandria.unisg.ch/server/api/core/bitstreams/1409bbdb-e830-49ab-a3bd-3576960153b0/content
+  verified: 2026-12
 
 - name: University of Bath
   projects:
@@ -61,6 +71,7 @@
       link: https://openflexure.org/
     - label: TPAC 2024 WoT adoption demos
       link: https://www.w3.org/2024/09/TPAC/demo-wot-summary.html
+  verified: 2026-12
 
 - name: FAU Erlangen-Nürnberg
   projects:
@@ -72,12 +83,14 @@
       link: https://www.ti.rw.fau.de/2025/04/blast-is-now-public/
     - label: BLAST repository on GitHub
       link: https://github.com/wintechis/blast
+  verified: 2026-12
 
 - name: Fraunhofer IIS
   projects:
     - title: Semantic middleware for WoT and Solid
       description: Combines WoT Thing Descriptions with Solid data storage; deployed at Munich Airport
   meetups: [17]
+  verified: 2026-12
 
 - name: National Technical University of Athens (NETMODE)
   projects:
@@ -87,3 +100,4 @@
   sources:
     - label: VOStack repository on Eclipse GitLab
       link: https://gitlab.eclipse.org/eclipse/vostack/vostack
+  verified: 2026-12

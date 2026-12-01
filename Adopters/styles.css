@@ -369,6 +369,16 @@ a { color: var(--link); }
 .detail-id { flex: 1; min-width: 0; }
 .detail-name { margin: 0; font-size: 21px; font-weight: 600; line-height: 1.25; }
 .detail-sub { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+.detail-tag {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 2px 10px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+}
 .detail-close {
   flex: none;
   align-self: flex-start;
@@ -434,6 +444,8 @@ a { color: var(--link); }
 .meetup-number { font-weight: 500; }
 .meetup-name { color: var(--muted); }
 .meetup-date { flex: none; color: var(--muted); font-size: 13px; }
+
+.detail-verified { margin: 24px 0 0; color: var(--muted); font-size: 12.5px; }
 
 .source-list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; font-size: 13px; }
 .source-list a { text-decoration: none; }

@@ -1,6 +1,7 @@
 # Open-source projects. Field reference: Adopters/README.md
 
 - name: Eclipse Thingweb
+  kind: Implementation
   projects:
     - title: node-wot
       description: WoT framework for JavaScript and TypeScript, for browsers and backends
@@ -27,8 +28,10 @@
       link: https://github.com/eclipse-thingweb
     - label: W3C WoT developer tools
       link: https://www.w3.org/WoT/developers/tools
+  verified: 2026-12
 
 - name: Eclipse Ditto
+  kind: Built on WoT
   projects:
     - title: WoT support for digital twins
       description: Twins reference WoT Thing Models, Ditto generates Thing Descriptions for them and validates changes against the model
@@ -38,8 +41,10 @@
       link: https://eclipse.dev/ditto/basic-wot-integration.html
     - label: W3C WoT developer tools
       link: https://www.w3.org/WoT/developers/tools
+  verified: 2026-12
 
 - name: Eclipse EdiTDor
+  kind: Tool
   projects:
     - title: Editor for Thing Descriptions and Thing Models
       description: Web-based tool for creating, editing and validating them
@@ -48,8 +53,10 @@
       link: https://github.com/eclipse-editdor/editdor
     - label: W3C WoT developer tools
       link: https://www.w3.org/WoT/developers/tools
+  verified: 2026-12
 
 - name: Eclipse LMOS
+  kind: Built on WoT
   projects:
     - title: Multi-agent platform
       description: AI agents and their tools are described with WoT Thing Descriptions
@@ -59,8 +66,10 @@
       link: https://eclipse.dev/lmos/docs/multi_agent_system/agent_description/
     - label: W3C WoT developer tools
       link: https://www.w3.org/WoT/developers/tools
+  verified: 2026-12
 
 - name: WebThings Gateway
+  kind: Built on WoT
   projects:
     - title: Smart home and building gateway
       description: Connects devices from many protocols and exposes them as Things with WoT Thing Descriptions; originally developed at Mozilla
@@ -72,8 +81,10 @@
       link: https://webthings.io/blog/2025/12/19/webthings-gateway-2.0/
     - label: W3C WoT developer tools
       link: https://www.w3.org/WoT/developers/tools
+  verified: 2026-12
 
 - name: HiveOT
+  kind: Built on WoT
   projects:
     - title: Hive of Things Hub
       description: IoT hub that describes and connects devices with WoT Thing Descriptions
@@ -81,8 +92,10 @@
   sources:
     - label: Repository on GitHub
       link: https://github.com/hiveot/hub
+  verified: 2026-12
 
 - name: hololinked
+  kind: Implementation
   projects:
     - title: Python framework for scientific instruments
       description: Lab instruments and data acquisition are exposed as Things with WoT Thing Descriptions
@@ -90,8 +103,10 @@
   sources:
     - label: Repository on GitHub
       link: https://github.com/hololinked-dev/hololinked
+  verified: 2026-12
 
 - name: OpenFlexure / LabThings
+  kind: Implementation
   projects:
     - title: LabThings
       description: Python framework that exposes lab instruments as Things with WoT Thing Descriptions
@@ -105,8 +120,10 @@
       link: https://openflexure.org/
     - label: TPAC 2024 WoT adoption demos
       link: https://www.w3.org/2024/09/TPAC/demo-wot-summary.html
+  verified: 2026-12
 
 - name: VOStack (VO-WoT)
+  kind: Built on WoT
   projects:
     - title: IoT virtualization stack
       description: Wraps WoT Things in Virtual Objects that add capabilities and connect devices to edge and cloud platforms
@@ -116,8 +133,10 @@
       link: https://gitlab.eclipse.org/eclipse/vostack/vostack
     - label: W3C WoT developer tools
       link: https://www.w3.org/WoT/developers/tools
+  verified: 2026-12
 
 - name: BLAST
+  kind: Tool
   projects:
     - title: Block-based visual programming for WoT devices
   meetups: [27]
@@ -128,8 +147,10 @@
       link: https://www.ti.rw.fau.de/2025/04/blast-is-now-public/
     - label: W3C WoT developer tools
       link: https://www.w3.org/WoT/developers/tools
+  verified: 2026-12
 
 - name: UA Edge Translator
+  kind: Built on WoT
   projects:
     - title: Protocol translator to OPC UA
       description: Translates proprietary protocols such as Modbus and LoRaWAN to OPC UA, configured with WoT Thing Descriptions
@@ -139,8 +160,10 @@
       link: https://github.com/OPCFoundation/UA-EdgeTranslator
     - label: W3C WoT developer tools
       link: https://www.w3.org/WoT/developers/tools
+  verified: 2026-12
 
 - name: Node-RED Node Generator
+  kind: Tool
   projects:
     - title: Node generator for Node-RED
       description: Generates Node-RED nodes from WoT Thing Descriptions; developed by Hitachi
@@ -149,8 +172,10 @@
       link: https://github.com/node-red/node-red-nodegen
     - label: W3C WoT developer tools
       link: https://www.w3.org/WoT/developers/tools
+  verified: 2026-12
 
 - name: thingctx
+  kind: Built on WoT
   projects:
     - title: Agent tools from Thing Descriptions
       description: Lets AI agents drive systems directly from their WoT Thing Descriptions, without writing a server for each integration
@@ -160,8 +185,10 @@
       link: https://github.com/thingctx/thingctx
     - label: W3C WoT developer tools
       link: https://www.w3.org/WoT/developers/tools
+  verified: 2026-12
 
 - name: WoT Wrench
+  kind: Tool
   projects:
     - title: Web app for controlling and debugging WoT devices
       description: Reads a device's Thing Description and lets you use its properties, actions and events
@@ -171,3 +198,4 @@
       link: https://codeberg.org/jaller94/wot-wrench
     - label: W3C WoT developer tools
       link: https://www.w3.org/WoT/developers/tools
+  verified: 2026-12

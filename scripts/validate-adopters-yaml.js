@@ -15,8 +15,12 @@ const FILES = {
   'open-source.yaml': ['projects'],
   'research.yaml': ['projects'],
 };
-const COMMON_FIELDS = ['name', 'meetups', 'sources'];
+const COMMON_FIELDS = ['name', 'meetups', 'sources', 'verified'];
+// Open-source projects are tagged with how they use WoT, shown in the popup.
+const KIND_FILE = 'open-source.yaml';
+const KINDS = ['Implementation', 'Tool', 'Built on WoT'];
 const HTTP_RE = /^https?:\/\/\S+$/;
+const MONTH_RE = /^\d{4}-(0[1-9]|1[0-2])$/;
 
 const isText = v => typeof v === 'string' && v.trim() !== '';
 
@@ -40,15 +44,22 @@ function validateItems(list, field, errors) {
   });
 }
 
-function validateEntry(entry, listFields) {
+function validateEntry(entry, listFields, hasKind) {
   if (!entry || typeof entry !== 'object' || Array.isArray(entry)) return ['must be a mapping'];
   const errors = [];
 
   for (const key of Object.keys(entry)) {
+    if (key === 'kind' && hasKind) continue;
     if (!COMMON_FIELDS.includes(key) && !listFields.includes(key)) errors.push(`unknown field '${key}'`);
   }
 
+  if (hasKind && !KINDS.includes(entry.kind)) {
+    errors.push(`'kind' must be one of ${KINDS.map(k => `'${k}'`).join(', ')}, got: '${entry.kind}'`);
+  }
+
   if (!isText(entry.name)) errors.push("'name' must be a non-empty string");
+  // The month someone last checked the entry, shown in the popup.
+  if (!MONTH_RE.test(String(entry.verified ?? ''))) errors.push(`'verified' must be a month like 2026-12, got: '${entry.verified}'`);
 
   const lists = listFields.filter(f => f in entry);
   if (lists.length === 0) errors.push(`needs ${listFields.map(f => `'${f}'`).join(' or ')}`);
@@ -128,7 +139,7 @@ for (const [file, listFields] of Object.entries(FILES)) {
   const errors = [];
   entries.forEach((entry, i) => {
     const label = isText(entry?.name) ? entry.name : `entry ${i + 1}`;
-    for (const m of validateEntry(entry, listFields)) errors.push(`${label}: ${m}`);
+    for (const m of validateEntry(entry, listFields, file === KIND_FILE)) errors.push(`${label}: ${m}`);
 
     if (isText(entry?.name)) {
       const key = entry.name.trim().toLowerCase();
