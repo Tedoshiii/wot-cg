@@ -2,77 +2,88 @@
 
 - name: Technical University of Munich
   projects:
-    - title: Things for the Thing Description reports
-      description: Flask, MicroPython, MQTT, Hue
-    - title: Robot digital twins
-    - title: Mixed reality
-    - title: Multi-agent systems
+    - title: Interactable digital twins for robots
+      description: Connects the CoppeliaSim robotics simulator to WoT through node-wot
+    - title: HoloWoT
+      description: Mixed reality app for interacting with WoT devices, with the open-source WoT.Net library
+    - title: Cyber-physical multi-agent systems
+      description: Framework that connects multi-agent systems to physical devices through WoT
   meetups: [12, 24, 33]
   sources:
-    - label: Thing Description 1.0 implementation report
-      link: https://w3c.github.io/wot-thing-description/testing/report.html
-    - label: Thing Description 1.1 implementation report
-      link: https://w3c.github.io/wot-thing-description/testing/report11.html
+    - label: HoloWoT paper in the ACM Digital Library
+      link: https://dl.acm.org/doi/pdf/10.1145/3652620.3688243
 
 - name: University of Bologna
   projects:
-    - title: Digital twins for monitoring
-    - title: ZONIA zero-trust blockchain oracle
+    - title: Structural health monitoring with WoT
+      description: Large-scale IoT monitoring systems that use WoT to integrate fragmented data sources
+    - title: Digital twins from WoT systems
+      description: Frameworks that generate digital twins from running WoT systems
+    - title: ZONIA
+      description: Zero-trust oracle network that brings WoT device data to blockchains
   meetups: [18, 32]
+  sources:
+    - label: "ZONIA: a Zero-Trust Oracle System for Blockchain IoT Applications (paper)"
+      link: https://www.researchgate.net/publication/384929481_ZONIA_a_Zero-Trust_Oracle_System_for_Blockchain_IoT_Applications
 
 - name: Universidad Politécnica de Madrid
   projects:
-    - title: WoT digital twin ontology
+    - title: WoTDT ontology
+      description: Ontology for describing digital twins, using WoT to describe and locate their metadata
   meetups: [16]
-  sources:
-    - label: Thing Description 1.1 implementation report
-      link: https://w3c.github.io/wot-thing-description/testing/report11.html
-    - label: Discovery implementation report
-      link: https://w3c.github.io/wot-discovery/testing/report.html
 
 - name: University of Bremen
   projects:
     - title: dart_wot
-    - title: Delegated device authorization
+      description: WoT framework for Dart and Flutter, for example to run WoT consumers on smartphones; part of Eclipse Thingweb
   meetups: [4]
   sources:
-    - label: dart_wot repository (maintainer)
+    - label: dart_wot repository on GitHub
       link: https://github.com/eclipse-thingweb/dart_wot
 
 - name: University of St. Gallen
   projects:
-    - title: Web-scale agents and no-code IoT
-      description: IntellIoT
+    - title: Web-scale agents with WoT
+      description: Autonomous agents that find and use devices through their WoT Thing Descriptions
+    - title: No-code agent IDE
+      description: Web-based environment where domain experts build IoT applications without code
   meetups: [7]
 
 - name: University of Bath
   projects:
-    - title: OpenFlexure microscope and LabThings
+    - title: OpenFlexure Microscope
+      description: Open-source, 3D-printed microscope controlled through LabThings
+    - title: LabThings
+      description: Python framework that exposes lab instruments as Things with WoT Thing Descriptions
   meetups: [13]
   sources:
+    - label: OpenFlexure
+      link: https://openflexure.org/
     - label: TPAC 2024 WoT adoption demos
       link: https://www.w3.org/2024/09/TPAC/demo-wot-summary.html
 
 - name: FAU Erlangen-Nürnberg
   projects:
-    - title: BLAST visual programming for WoT devices
+    - title: BLAST
+      description: Block-based visual programming for WoT devices
   meetups: [27]
   sources:
     - label: FAU announcement, Apr 2025
       link: https://www.ti.rw.fau.de/2025/04/blast-is-now-public/
+    - label: BLAST repository on GitHub
+      link: https://github.com/wintechis/blast
 
-- name: Fraunhofer
+- name: Fraunhofer IIS
   projects:
-    - title: WoT + Solid integration
+    - title: Semantic middleware for WoT and Solid
+      description: Combines WoT Thing Descriptions with Solid data storage; deployed at Munich Airport
   meetups: [17]
-  sources:
-    - label: Thing Description 1.1 implementation report
-      link: https://w3c.github.io/wot-thing-description/testing/report11.html
-    - label: Discovery implementation report
-      link: https://w3c.github.io/wot-discovery/testing/report.html
 
 - name: National Technical University of Athens (NETMODE)
   projects:
-    - title: VOStack / VO-WoT IoT virtualization stack
-      description: NEPHELE project
+    - title: VOStack
+      description: IoT virtualization stack that wraps WoT Things in Virtual Objects; now an Eclipse project
   meetups: [28]
+  sources:
+    - label: VOStack repository on Eclipse GitLab
+      link: https://gitlab.eclipse.org/eclipse/vostack/vostack

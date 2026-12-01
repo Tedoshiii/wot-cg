@@ -3,83 +3,99 @@
 - name: Siemens
   solutions:
     - title: sayWoT!
+      description: Platform for building IoT solutions with the Web of Things, used to integrate devices into Siemens software
+    - title: Desigo CC
+      description: Building management platform; devices are integrated with WoT
     - title: Building X
-    - title: BACnet and building onboarding
+      description: Building platform; devices are onboarded with WoT Thing Models
   contributions:
-    - title: node-wot
+    - title: Eclipse Thingweb node-wot
+      description: Open-source WoT implementation in TypeScript
+    - title: WoT BACnet Binding
+      description: Describes BACnet devices with Thing Descriptions
     - title: TD Playground
+      description: Online tool for validating Thing Descriptions
     - title: Thing Model Catalog
+      description: Open-source catalog of Thing Models from different manufacturers
   meetups: [6, 12, 20, 29, 30, 31]
   sources:
-    - label: Thing Description 1.0 implementation report
-      link: https://w3c.github.io/wot-thing-description/testing/report.html
-    - label: Thing Description 1.1 implementation report
-      link: https://w3c.github.io/wot-thing-description/testing/report11.html
-    - label: Discovery implementation report
-      link: https://w3c.github.io/wot-discovery/testing/report.html
+    - label: sayWoT! by evosoft
+      link: https://www.evosoft.com/en/?p=11322
+    - label: Desigo CC
+      link: https://www.siemens.com/global/en/products/buildings/building-management/desigo-cc.html
     - label: Siemens press release on IoT interoperability with Microsoft
       link: https://press.siemens.com/global/en/pressrelease/siemens-enters-collaboration-microsoft-enhance-iot-interoperability-buildings
 
 - name: Microsoft
   solutions:
-    - title: WoT support in Azure IoT Operations
+    - title: Azure IoT Operations
+      description: Built-in support for describing and onboarding devices with the Web of Things
   contributions:
     - title: UA Edge Translator
-      description: OPC UA WoT Connectivity
+      description: Open-source translator from proprietary protocols to OPC UA, configured with WoT Thing Descriptions
   meetups: [6, 29]
   sources:
-    - label: Microsoft blog, Apr 2026
+    - label: Azure IoT Operations
+      link: https://azure.microsoft.com/en-us/products/iot-operations
+    - label: "Microsoft blog: W3C Web of Things (WoT) support in Azure IoT Operations"
       link: https://techcommunity.microsoft.com/blog/iotblog/w3c-web-of-things-wot-support-in-azure-iot-operations/4511215
     - label: "Microsoft blog: W3C Web of Things is now fully integrated in Azure IoT Operations"
       link: https://techcommunity.microsoft.com/blog/iotblog/w3c-web-of-things-is-now-fully-integrated-in-azure-iot-operations/4575276
     - label: Siemens press release on IoT interoperability with Microsoft
       link: https://press.siemens.com/global/en/pressrelease/siemens-enters-collaboration-microsoft-enhance-iot-interoperability-buildings
+    - label: UA Edge Translator repository on GitHub
+      link: https://github.com/opcfoundation/ua-edgetranslator
     - label: TPAC 2024 WoT adoption demos
       link: https://www.w3.org/2024/09/TPAC/demo-wot-summary.html
 
 - name: Bosch (Bosch.IO)
   contributions:
-    - title: Eclipse Ditto WoT integration
-    - title: Co-developer of Eclipse EdiTDor
+    - title: Eclipse Ditto
+      description: WoT Thing Model support in the open-source digital twin framework
   meetups: [1]
   sources:
-    - label: Thing Description 1.1 implementation report
-      link: https://w3c.github.io/wot-thing-description/testing/report11.html
+    - label: Eclipse Ditto announcement of the WoT integration
+      link: https://eclipse.dev/ditto/2022-03-03-wot-integration.html
 
 - name: Deutsche Telekom
   solutions:
-    - title: MagentaZuhause smart home app
-    - title: WoT-Matter bridge
+    - title: Magenta SmartHome
+      description: Smart home platform and MagentaZuhause app; WoT Thing Descriptions are used to integrate Matter devices
   contributions:
-    - title: Eclipse LMOS agents described as Thing Descriptions
+    - title: Eclipse LMOS
+      description: Open-source multi-agent platform; agents and tools are described with WoT Thing Descriptions
     - title: kotlin-wot
+      description: Kotlin implementation of WoT in Eclipse Thingweb
   meetups: [2, 15, 25]
+  sources:
+    - label: Telekom on the MagentaZuhause app
+      link: https://www.telekom.com/en/media/media-information/archive/magentazuhause-app-the-app-for-the-entire-home-645712
+    - label: Eclipse LMOS Kotlin SDK documentation
+      link: https://eclipse.dev/lmos/docs/getting_started/kotlin_sdk/
+    - label: kotlin-wot repository on GitHub
+      link: https://github.com/eclipse-thingweb/kotlin-wot
 
 - name: Hitachi
   contributions:
-    - title: Node-RED node generator
-    - title: Node-RED WoT discovery plugin
-    - title: ESP-IDF sensor Things
+    - title: Node-RED Node Generator
+      description: Generates Node-RED nodes from WoT Thing Descriptions
   sources:
-    - label: Thing Description 1.0 implementation report
-      link: https://w3c.github.io/wot-thing-description/testing/report.html
-    - label: Thing Description 1.1 implementation report
-      link: https://w3c.github.io/wot-thing-description/testing/report11.html
-    - label: Discovery implementation report
-      link: https://w3c.github.io/wot-discovery/testing/report.html
+    - label: node-red-nodegen repository on GitHub
+      link: https://github.com/node-red/node-red-nodegen
 
 - name: SICK
   solutions:
-    - title: Thing Description directory at the edge in SICK LiveConnect
-    - title: Onboarding to Azure
+    - title: SICK LiveConnect
+      description: Sensor-to-cloud service with a Thing Description directory at the edge and onboarding of devices to Azure
   meetups: [5]
   sources:
     - label: TPAC 2024 WoT adoption demos
       link: https://www.w3.org/2024/09/TPAC/demo-wot-summary.html
 
 - name: Schaeffler
-  solutions:
-    - title: WoT for digital twins and attached sensors
+  contributions:
+    - title: Digital twins of Schaeffler products
+      description: WoT is used as the data model for the APIs of the products' digital twins
   meetups: [8]
   sources:
     - label: TPAC 2024 WoT adoption demos
@@ -87,42 +103,58 @@
 
 - name: Krellian
   solutions:
-    - title: WebThings Gateway and Krellian Cloud
-      description: Thing Description 1.1 consumer, Thing Description directory
+    - title: Krellian Hub
+      description: Smart building hub that unifies multi-vendor building systems through the Web of Things
+    - title: Krellian Cloud
+      description: Real-time analytics service for smart buildings, built on WebThings
+  contributions:
+    - title: WebThings Gateway
+      description: Maintainer of the open-source WoT gateway
   meetups: [14]
   sources:
+    - label: About Krellian
+      link: https://www.krellian.com/about/
+    - label: WebThings Gateway 2.0 announcement
+      link: https://webthings.io/blog/2025/12/19/webthings-gateway-2.0/
     - label: TPAC 2024 WoT adoption demos
       link: https://www.w3.org/2024/09/TPAC/demo-wot-summary.html
 
 - name: Prosys OPC
   solutions:
-    - title: Prosys Forge
-      description: Onboards devices from Thing Descriptions via OPC UA WoT Connectivity
+    - title: Prosys OPC UA Forge
+      description: Industrial data platform that onboards devices from their WoT Thing Descriptions, without manual configuration
   meetups: [34]
+  sources:
+    - label: Prosys OPC UA Forge
+      link: https://prosysopc.com/products/opc-ua-forge/
 
 - name: beyonnex.io
   solutions:
-    - title: WoT Thing Models for smart, energy-efficient housing
+    - title: bxInsight
+      description: Smart heating and submetering platform; its devices are described by WoT Thing Models in Eclipse Ditto
   meetups: [19]
-
-- name: Netzo
-  solutions:
-    - title: WoT applications on the serverless edge
-  meetups: [3]
+  sources:
+    - label: beyonnex.io products
+      link: https://beyonnex.io/en/products
+    - label: AWS blog on beyonnex.io's smart radiator thermostats
+      link: https://aws.amazon.com/blogs/industries/boost-home-heating-efficiency-connecting-millions-of-smart-radiator-thermostats-via-aws-iot-core-for-lorawan/
 
 - name: Altair
   solutions:
     - title: Altair IoT Studio
-      description: Things in AnythingDB are defined based on the Web of Things
+      description: Devices in its AnythingDB database are described as Things based on the Web of Things
   sources:
     - label: Altair IoT Studio documentation
       link: https://help.altair.com/altair-iot-studio/topics/anythingdb/thing_intro.htm
 
 - name: Dashjoin
   solutions:
-    - title: Generic WoT manager on the Dashjoin low-code platform
+    - title: Dashjoin Low Code Platform
+      description: WoT app for managing devices from their Thing Descriptions
   meetups: [23]
   sources:
+    - label: Dashjoin website
+      link: https://dashjoin.com/
     - label: djapp-wot repository on GitHub
       link: https://github.com/dashjoin/djapp-wot
 
@@ -134,15 +166,17 @@
 
 - name: Seam
   solutions:
-    - title: Unified API for IoT devices
-      description: Design inspired by the W3C WoT work
+    - title: Seam API
+      description: Unified API for IoT devices such as smart locks and thermostats, with a design inspired by the W3C Web of Things
   meetups: [10]
+  sources:
+    - label: Seam
+      link: https://www.seam.co/
 
 - name: Takenaka
   solutions:
     - title: Data platform for smart buildings
-      description: WoT is used to implement data models and APIs
-    - title: EQ House digital twin application
+      description: WoT is used to implement its data models and APIs
   sources:
     - label: W3C talk on web-based digital twins, Nov 2023 (slides 18-19)
       link: https://www.w3.org/2023/Talks/1127-web-based-digitaltwins-ka/20231127-dt4sc-ka.pdf
