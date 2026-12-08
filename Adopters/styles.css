@@ -49,7 +49,6 @@ a { color: var(--link); }
   margin: 0 auto;
   padding: 40px clamp(16px, 3vw, 64px) 32px;
 }
-.is-embedded .wrap { padding-block: 18px; }
 
 /* Headline */
 
@@ -339,7 +338,7 @@ a { color: var(--link); }
   border-radius: 18px;
   background: var(--surface);
   color: var(--ink);
-  box-shadow: 0 24px 60px rgb(16 24 40 / .25);
+  box-shadow: 0 24px 60px rgb(16 24 40 / .43);
   overflow: hidden;
 }
 .detail[open] { display: flex; animation: pop 220ms var(--ease); }
@@ -486,6 +485,69 @@ a { color: var(--link); }
   .detail-head { gap: 12px; padding: 18px; }
   .detail-logo { width: 52px; height: 52px; }
   .detail-body { padding: 4px 18px 18px; }
+}
+
+/* Embedded in an iframe */
+
+/* Transparent, so any space the host page gives the iframe beyond the content blends in. */
+.is-embedded body { background: transparent; }
+.is-embedded .wrap { padding: 4px 0; }
+/* Only the sections are shown: the host page has its own title. */
+.is-embedded .hero,
+.is-embedded .foot { display: none; }
+/* A backdrop could only dim the iframe, not the host page, so the popup gets a border instead. */
+/* A backdrop could only dim the iframe, not the host page. Instead the dialog is a transparent layer
+   over the whole iframe that fades out at its edges, so the card's shadow never ends in a hard line. */
+.is-embedded .detail {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  -webkit-mask:
+    linear-gradient(transparent, #000 16px, #000 calc(100% - 16px), transparent),
+    linear-gradient(90deg, transparent, #000 16px, #000 calc(100% - 16px), transparent);
+  -webkit-mask-composite: source-in;
+  mask:
+    linear-gradient(transparent, #000 16px, #000 calc(100% - 16px), transparent),
+    linear-gradient(90deg, transparent, #000 16px, #000 calc(100% - 16px), transparent);
+  mask-composite: intersect;
+}
+.is-embedded .detail[open] { display: block; }
+.is-embedded .detail::backdrop { background: transparent; }
+.is-embedded .detail-card {
+  width: min(560px, calc(100% - 36px));
+  margin: 0 auto;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: 0 24px 60px rgb(16 24 40 / .43);
+  overflow: hidden;
+}
+/* Everything smaller, so the iframe takes less space on the host page. */
+.is-embedded .sections { gap: 10px; }
+.is-embedded .panel,
+.is-embedded .pair { border-radius: 10px; }
+.is-embedded .panel-head { gap: 8px; min-height: 38px; padding: 4px 14px; }
+.is-embedded .panel-title { font-size: 12px; letter-spacing: .08em; white-space: normal; line-height: 1.3; }
+.is-embedded .info { width: 20px; height: 20px; font-size: 10px; }
+.is-embedded .count { padding: 1px 7px; font-size: 10px; }
+.is-embedded .head-link { font-size: 12px; }
+.is-embedded .chev { width: 24px; height: 24px; }
+.is-embedded .grid { grid-template-columns: repeat(auto-fill, minmax(94px, 1fr)); gap: 8px; padding: 12px; }
+.is-embedded .tile { gap: 6px; padding: 8px 5px 7px; border-radius: 8px; }
+.is-embedded .tile-logo { width: 34px; height: 34px; border-radius: 6px; font-size: 12px; }
+.is-embedded .tile-name { min-height: 2.5em; font-size: 12px; -webkit-line-clamp: 4; }
+.is-embedded .grid--bindings { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); }
+.is-embedded .binding { min-height: 38px; padding: 4px 8px; border-radius: 8px; font-size: 13px; }
+@media (min-width: 761px) {
+  .is-embedded .pair > .panel.is-strip { min-width: 40px; }
+  .is-embedded .is-strip .panel-head { padding: 12px 0; }
+  .is-embedded .is-strip .panel-title { white-space: nowrap; }
 }
 
 @media (prefers-reduced-motion: reduce) {

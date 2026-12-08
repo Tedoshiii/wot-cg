@@ -65,7 +65,7 @@ To preview the page, serve this folder, e.g. `python -m http.server` in `Adopter
 
 ## Embedding
 
-The page posts its height to the parent window so the iframe can fit its content:
+When embedded in an iframe, the page shows only the sections, without its title, description and footer. It posts its height to the parent window so the iframe can fit its content:
 
 ```html
 <iframe id="wot-adopters" src="https://w3c.github.io/wot-cg/adopters/"

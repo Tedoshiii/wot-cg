@@ -263,12 +263,15 @@ function visibleRect() {
   });
 }
 
+// When embedded, the dialog covers the whole iframe (see .is-embedded .detail), so the card
+// inside it is the part that is moved.
 async function placePopup() {
-  const gap = 16;
+  const gap = 28;
+  const card = popup.querySelector('.detail-card');
   const visible = await visibleRect();
-  popup.style.maxHeight = `${Math.min(760, Math.max(240, visible.height - 2 * gap))}px`;
-  const top = Math.max(visible.top + gap, visible.top + (visible.height - popup.offsetHeight) / 2);
-  popup.style.margin = `${top}px auto auto`;
+  card.style.maxHeight = `${Math.min(760, Math.max(240, visible.height - 2 * gap))}px`;
+  const top = Math.max(visible.top + gap, visible.top + (visible.height - card.offsetHeight) / 2);
+  card.style.marginTop = `${top}px`;
 }
 
 function setUpPopup() {
