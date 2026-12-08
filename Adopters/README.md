@@ -24,16 +24,29 @@ Adopters can ask to be listed with the [adopter issue form](https://github.com/w
       description: Onboards devices from their Thing Descriptions   # optional, shown under the title
   contributions:
     - title: Example WoT library
-  meetups: [12]                             # optional, meetup numbers
-  sources:                                  # optional, evidence other than meetups
+  meetups: [12]                             # optional, WoT CG meetup numbers
+  presentations:                            # optional, other public talks
+    - title: Example Conference talk        # required
+      date: 2026-05                         # required, month of the talk
+      link: https://example.com/talk        # required
+  sources:                                  # optional, other evidence
     - label: Example Building Platform      # link each solution's product page
       link: https://example.com/building-platform
   verified: 2026-12                         # required, month the entry was last checked
 ```
 
-In `industry.yaml`, `contributions` is work given to the WoT ecosystem: open-source code, specifications, test implementations for the W3C reports and publicly funded research projects. Everything else the company offers or runs (products, services, platforms, product features, own deployments) goes under `solutions`; when in doubt, use `solutions`. Entries in the other files use a single `projects` list instead. Entries in `open-source.yaml` also need a `kind`, shown as a tag in the popup: `Implementation` (runtimes and frameworks to build WoT Things and apps with), `Tool` (helps write, test, visualise or program Thing Descriptions and Things) or `Built on WoT` (a system whose core uses Web of Things). Add `meetups`, `sources` or both as evidence where available. Every entry needs `verified`, the month you last checked it (e.g. `verified: 2026-12`); it is shown in the popup, so update it whenever you recheck an entry. A trailing acronym in the name is used as the tile label, e.g. `Industrial Digital Twin Association (IDTA)` shows as `IDTA`.
+Each file uses its own lists, and every item in them needs a `title` and may have a `description`:
 
-Meetup titles, dates and links are read from `Meetups/<nn>/metadata.yaml` on `main`, so new meetups need no extra work here.
+- `industry.yaml`: `solutions` for named commercial products, services and platforms (shown as "Products and solutions"; link each one's product page in `sources`), and `contributions` for work given to the WoT ecosystem, such as open-source code or specifications. When in doubt, use `solutions`.
+- `standard-development-organizations.yaml`: `standards` for standards and specifications that build on WoT, and `projects` for other work, such as software.
+- `research.yaml`: `projects` only for named research projects, such as EU-funded ones, with their funding and years in the description (shown as "Research projects"), and `contributions` for everything else, such as open-source software and ontologies.
+- `open-source.yaml`: `projects`, and a `kind` shown as a tag in the popup: `Implementation` (runtimes and frameworks to build WoT Things and apps with), `Tool` (helps write, test, visualise or program Thing Descriptions and Things) or `Built on WoT` (a system whose core uses Thing Descriptions).
+
+Add `meetups`, `presentations`, `sources` or any combination as evidence. Meetups and presentations are shown together as "Public presentations", newest first. Meetup titles, dates and links are read from `Meetups/<nn>/metadata.yaml` on `main`, so new meetups need no extra work here. Don't use W3C implementation reports as sources.
+
+Every entry needs `verified`, the month you last checked it. It is shown in the popup, so update it whenever you recheck an entry.
+
+A trailing acronym in the name is used as the tile label, e.g. `Industrial Digital Twin Association (IDTA)` shows as `IDTA`.
 
 ## Adding a binding
 

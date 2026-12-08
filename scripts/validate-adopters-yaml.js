@@ -8,62 +8,82 @@ const yaml = require('js-yaml');
 const DATA_DIR = path.join(__dirname, '..', 'Adopters', 'data');
 const MEETUPS_DIR = path.join(__dirname, '..', 'Meetups');
 
-// File -> the lists its entries use. An entry needs at least one of them.
+// Data file -> the lists its entries use (an entry needs at least one of them), and whether its
+// entries need a 'kind' tag.
 const FILES = {
-  'industry.yaml': ['solutions', 'contributions'],
-  'standard-development-organizations.yaml': ['projects'],
-  'open-source.yaml': ['projects'],
-  'research.yaml': ['projects'],
+  'industry.yaml': { lists: ['solutions', 'contributions'] },
+  'standard-development-organizations.yaml': { lists: ['standards', 'projects'] },
+  'open-source.yaml': { lists: ['projects'], kind: true },
+  'research.yaml': { lists: ['projects', 'contributions'] },
 };
-const COMMON_FIELDS = ['name', 'meetups', 'sources', 'verified'];
-// Open-source projects are tagged with how they use WoT, shown in the popup.
-const KIND_FILE = 'open-source.yaml';
+const COMMON_FIELDS = ['name', 'meetups', 'presentations', 'sources', 'verified'];
 const KINDS = ['Implementation', 'Tool', 'Built on WoT'];
 const HTTP_RE = /^https?:\/\/\S+$/;
 const MONTH_RE = /^\d{4}-(0[1-9]|1[0-2])$/;
 
 const isText = v => typeof v === 'string' && v.trim() !== '';
 
+// Field checks, each returning an error message or null.
+const text = v => (isText(v) ? null : 'must be a non-empty string');
+const url = v => (HTTP_RE.test(String(v ?? '')) ? null : `must be an http(s) URL, got: '${v}'`);
+const month = v => {
+  if (v == null) return 'is missing, use a month like 2026-12';
+  return MONTH_RE.test(String(v)) ? null : `must be a month like 2026-12, got: '${v}'`;
+};
+
 // Same folder names as Adopters/meetups.js.
 function meetupFolder(n) {
   return path.join(MEETUPS_DIR, n === 0 ? '0' : String(n).padStart(2, '0'));
 }
 
-function validateItems(list, field, errors) {
+// Checks fields (name -> check) of a mapping. Fields marked optional may be left out;
+// any field that isn't listed is an error. where names the mapping in messages, e.g. sources[0].
+function checkFields(item, fields, optional, where, errors) {
+  if (!item || typeof item !== 'object' || Array.isArray(item)) {
+    errors.push(`${where || 'entry'} must be a mapping`);
+    return;
+  }
+  for (const [field, check] of Object.entries(fields)) {
+    if (!(field in item) && optional.includes(field)) continue;
+    const message = check(item[field]);
+    if (message) errors.push(where ? `${where}.${field} ${message}` : `'${field}' ${message}`);
+  }
+  for (const key of Object.keys(item)) {
+    if (!(key in fields)) errors.push(where ? `${where} has unknown field '${key}'` : `unknown field '${key}'`);
+  }
+}
+
+// Checks that entry[field] is a non-empty list of mappings with the given fields.
+function checkList(entry, field, fields, optional, errors) {
+  const list = entry[field];
   if (!Array.isArray(list) || list.length === 0) {
     errors.push(`'${field}' must be a non-empty list`);
     return;
   }
-  list.forEach((p, i) => {
-    if (!p || typeof p !== 'object') { errors.push(`${field}[${i}] must be a mapping with a 'title'`); return; }
-    if (!isText(p.title)) errors.push(`${field}[${i}] missing 'title'`);
-    if ('description' in p && !isText(p.description)) errors.push(`${field}[${i}].description must be a non-empty string`);
-    for (const key of Object.keys(p)) {
-      if (key !== 'title' && key !== 'description') errors.push(`${field}[${i}] has unknown field '${key}'`);
-    }
-  });
+  list.forEach((item, i) => checkFields(item, fields, optional, `${field}[${i}]`, errors));
 }
 
-function validateEntry(entry, listFields, hasKind) {
+function validateEntry(entry, { lists, kind }) {
   if (!entry || typeof entry !== 'object' || Array.isArray(entry)) return ['must be a mapping'];
   const errors = [];
 
   for (const key of Object.keys(entry)) {
-    if (key === 'kind' && hasKind) continue;
-    if (!COMMON_FIELDS.includes(key) && !listFields.includes(key)) errors.push(`unknown field '${key}'`);
-  }
-
-  if (hasKind && !KINDS.includes(entry.kind)) {
-    errors.push(`'kind' must be one of ${KINDS.map(k => `'${k}'`).join(', ')}, got: '${entry.kind}'`);
+    if (!COMMON_FIELDS.includes(key) && !lists.includes(key) && !(kind && key === 'kind')) {
+      errors.push(`unknown field '${key}'`);
+    }
   }
 
   if (!isText(entry.name)) errors.push("'name' must be a non-empty string");
   // The month someone last checked the entry, shown in the popup.
-  if (!MONTH_RE.test(String(entry.verified ?? ''))) errors.push(`'verified' must be a month like 2026-12, got: '${entry.verified}'`);
+  const verified = month(entry.verified);
+  if (verified) errors.push(`'verified' ${verified}`);
+  if (kind && !KINDS.includes(entry.kind)) {
+    errors.push(`'kind' must be one of ${KINDS.map(k => `'${k}'`).join(', ')}, got: '${entry.kind}'`);
+  }
 
-  const lists = listFields.filter(f => f in entry);
-  if (lists.length === 0) errors.push(`needs ${listFields.map(f => `'${f}'`).join(' or ')}`);
-  for (const field of lists) validateItems(entry[field], field, errors);
+  const present = lists.filter(f => f in entry);
+  if (present.length === 0) errors.push(`needs ${lists.map(f => `'${f}'`).join(' or ')}`);
+  for (const field of present) checkList(entry, field, { title: text, description: text }, ['description'], errors);
 
   if ('meetups' in entry) {
     if (!Array.isArray(entry.meetups) || entry.meetups.length === 0) {
@@ -76,28 +96,10 @@ function validateEntry(entry, listFields, hasKind) {
     }
   }
 
-  if ('sources' in entry) {
-    if (!Array.isArray(entry.sources) || entry.sources.length === 0) {
-      errors.push("'sources' must be a non-empty list");
-    } else {
-      entry.sources.forEach((s, i) => {
-        if (!s || typeof s !== 'object') { errors.push(`sources[${i}] must be a mapping with 'label' and 'link'`); return; }
-        if (!isText(s.label)) errors.push(`sources[${i}] missing 'label'`);
-        if (!HTTP_RE.test(String(s.link ?? ''))) errors.push(`sources[${i}].link must be an http(s) URL, got: '${s.link}'`);
-      });
-    }
-  }
+  // Public presentations other than WoT CG meetups, shown together with the meetups.
+  if ('presentations' in entry) checkList(entry, 'presentations', { title: text, date: month, link: url }, [], errors);
+  if ('sources' in entry) checkList(entry, 'sources', { label: text, link: url }, [], errors);
 
-  return errors;
-}
-
-function validateBinding(b) {
-  if (!b || typeof b !== 'object' || !isText(b.name)) return ["'name' must be a non-empty string"];
-  const errors = [];
-  if (!HTTP_RE.test(String(b.link ?? ''))) errors.push(`'link' must be an http(s) URL, got: '${b.link}'`);
-  for (const key of Object.keys(b)) {
-    if (key !== 'name' && key !== 'link') errors.push(`unknown field '${key}'`);
-  }
   return errors;
 }
 
@@ -117,6 +119,21 @@ function loadList(file) {
   return list;
 }
 
+// Validates every item of a list and checks that names are unique (case ignored).
+// seen maps the names found so far to the file they are in.
+function validateFile(file, list, validate, seen) {
+  const errors = [];
+  list.forEach((item, i) => {
+    const label = isText(item?.name) ? item.name : `entry ${i + 1}`;
+    for (const m of validate(item)) errors.push(`${label}: ${m}`);
+    if (!isText(item?.name)) return;
+    const key = item.name.trim().toLowerCase();
+    if (seen.has(key)) errors.push(`${label}: duplicate name, already in ${seen.get(key)}`);
+    else seen.set(key, file);
+  });
+  return errors;
+}
+
 function report(file, errors, summary) {
   if (errors.length > 0) {
     console.log(`FAIL  ${file}`);
@@ -129,24 +146,13 @@ function report(file, errors, summary) {
 
 let allValid = true;
 let total = 0;
-// Names must be unique across all files.
-const seenNames = new Map();
+// Adopter names must be unique across all files.
+const adopterNames = new Map();
 
-for (const [file, listFields] of Object.entries(FILES)) {
+for (const [file, settings] of Object.entries(FILES)) {
   const entries = loadList(file);
   if (!entries) { allValid = false; continue; }
-
-  const errors = [];
-  entries.forEach((entry, i) => {
-    const label = isText(entry?.name) ? entry.name : `entry ${i + 1}`;
-    for (const m of validateEntry(entry, listFields, file === KIND_FILE)) errors.push(`${label}: ${m}`);
-
-    if (isText(entry?.name)) {
-      const key = entry.name.trim().toLowerCase();
-      if (seenNames.has(key)) errors.push(`${label}: duplicate name, already in ${seenNames.get(key)}`);
-      else seenNames.set(key, file);
-    }
-  });
+  const errors = validateFile(file, entries, entry => validateEntry(entry, settings), adopterNames);
   total += entries.length;
   if (!report(file, errors, `${entries.length} adopters`)) allValid = false;
 }
@@ -155,18 +161,12 @@ const bindings = loadList('bindings.yaml');
 if (!bindings) {
   allValid = false;
 } else {
-  const errors = [];
-  const seen = new Set();
-  bindings.forEach((b, i) => {
-    const label = isText(b?.name) ? b.name : `entry ${i + 1}`;
-    for (const m of validateBinding(b)) errors.push(`${label}: ${m}`);
-
-    if (isText(b?.name)) {
-      const key = b.name.trim().toLowerCase();
-      if (seen.has(key)) errors.push(`${label}: duplicate name`);
-      seen.add(key);
-    }
-  });
+  const validateBinding = b => {
+    const errors = [];
+    checkFields(b, { name: text, link: url }, [], '', errors);
+    return errors;
+  };
+  const errors = validateFile('bindings.yaml', bindings, validateBinding, new Map());
   if (!report('bindings.yaml', errors, `${bindings.length} bindings`)) allValid = false;
 }
 

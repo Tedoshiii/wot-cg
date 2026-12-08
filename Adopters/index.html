@@ -19,12 +19,12 @@
 
     <div class="sections" id="sections" hidden>
 
-      <!-- Tiles and counts are filled in by app.js -->
+      <!-- Tiles and counts are filled in by app.js. -->
       <section class="panel" data-group="industry" aria-labelledby="title-industry">
         <div class="panel-head">
           <h2 class="panel-title" id="title-industry">Industry</h2>
           <button class="info" type="button" aria-label="About this category"
-                  data-tip="Companies that use WoT in their solutions.">?</button>
+                  data-tip="Companies that use WoT in their products and solutions.">?</button>
           <span class="count"></span>
           <button class="chev" type="button" aria-expanded="true" aria-controls="body-industry" aria-labelledby="title-industry"></button>
         </div>
@@ -47,12 +47,13 @@
           </div>
         </section>
 
-        <section class="panel" data-group="oss" aria-labelledby="title-oss">
+        <section class="panel has-link" data-group="oss" aria-labelledby="title-oss">
           <div class="panel-head">
             <h2 class="panel-title" id="title-oss">Open-source projects</h2>
             <button class="info" type="button" aria-label="About this category"
                     data-tip="Open-source projects that use WoT as a building block.">?</button>
             <span class="count"></span>
+            <a class="head-link" href="https://www.w3.org/WoT/developers/tools" target="_blank" rel="noopener">WoT Tools ↗</a>
             <button class="chev" type="button" aria-expanded="true" aria-controls="body-oss" aria-labelledby="title-oss"></button>
           </div>
           <div class="panel-body" id="body-oss">
@@ -61,12 +62,13 @@
         </section>
       </div>
 
-      <section class="panel" data-group="research" aria-labelledby="title-research">
+      <section class="panel has-link" data-group="research" aria-labelledby="title-research">
         <div class="panel-head">
           <h2 class="panel-title" id="title-research">Research</h2>
           <button class="info" type="button" aria-label="About this category"
                   data-tip="Research organizations that actively use WoT in their research.">?</button>
           <span class="count"></span>
+          <a class="head-link" href="https://www.w3.org/WoT/about/articles" target="_blank" rel="noopener">WoT Articles ↗</a>
           <button class="chev" type="button" aria-expanded="true" aria-controls="body-research" aria-labelledby="title-research"></button>
         </div>
         <div class="panel-body" id="body-research">
@@ -80,8 +82,8 @@
           <button class="info" type="button" aria-label="About this category"
                   data-tip="Standards that WoT can integrate with.">?</button>
           <span class="count"></span>
-          <button class="chev" type="button" aria-expanded="true" aria-controls="body-bindings" aria-labelledby="title-bindings"></button>
           <a class="head-link" href="https://github.com/w3c/wot-binding-templates#publications" target="_blank" rel="noopener">Binding Templates ↗</a>
+          <button class="chev" type="button" aria-expanded="true" aria-controls="body-bindings" aria-labelledby="title-bindings"></button>
         </div>
         <div class="panel-body" id="body-bindings">
           <div class="panel-inner">
@@ -93,13 +95,13 @@
 
     <footer class="foot">
       Want to be listed?
-      <!-- Issue form: .github/ISSUE_TEMPLATE/adopter.yml -->
+      <!-- Issue form: .github/ISSUE_TEMPLATE/adopter.yml. -->
       <a href="https://github.com/w3c-cg/wot-cg/issues/new?template=adopter.yml" target="_blank" rel="noopener">Submit your organization</a>
       <span id="updated-note" hidden>· Data last updated <span id="updated"></span></span>
     </footer>
   </main>
 
-  <!-- Outside the sections so overflow: hidden doesn't clip it -->
+  <!-- Outside the sections so their overflow: hidden doesn't clip it. -->
   <div class="tip" id="tip" role="tooltip" hidden></div>
 
   <dialog class="detail" id="detail" aria-labelledby="detail-name">
@@ -117,21 +119,25 @@
       </div>
 
       <div class="detail-body" id="detail-body">
-        <!-- Solutions and contributions for industry, projects for the rest -->
+        <!-- Filled in by app.js. Sections without items are hidden. -->
         <section id="detail-solutions">
-          <h3 class="detail-section">Solutions</h3>
+          <h3 class="detail-section">Products and solutions</h3>
           <ul class="detail-list"></ul>
         </section>
-        <section id="detail-contributions">
-          <h3 class="detail-section">Contributions</h3>
+        <section id="detail-standards">
+          <h3 class="detail-section">Standards and specifications</h3>
           <ul class="detail-list"></ul>
         </section>
         <section id="detail-projects">
           <h3 class="detail-section">Projects</h3>
           <ul class="detail-list"></ul>
         </section>
-        <section id="detail-meetups">
-          <h3 class="detail-section">Related meetups</h3>
+        <section id="detail-contributions">
+          <h3 class="detail-section">Contributions</h3>
+          <ul class="detail-list"></ul>
+        </section>
+        <section id="detail-presentations">
+          <h3 class="detail-section">Public presentations</h3>
           <ul class="detail-list"></ul>
         </section>
         <section id="detail-sources">
@@ -150,10 +156,14 @@
     </button>
   </template>
 
-  <template id="project-template">
-    <li class="project">
-      <span class="project-title"></span>
-      <span class="project-desc"></span>
+  <template id="binding-template">
+    <a class="binding" target="_blank" rel="noopener"></a>
+  </template>
+
+  <template id="item-template">
+    <li class="item">
+      <span class="item-title"></span>
+      <span class="item-desc"></span>
     </li>
   </template>
 
@@ -161,14 +171,21 @@
     <li><a target="_blank" rel="noopener"></a></li>
   </template>
 
-  <template id="meetup-template">
-    <li>
-      <a class="meetup" target="_blank" rel="noopener">
+  <template id="presentation-template">
+    <li class="presentation-row">
+      <a class="presentation" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-        <span class="meetup-title"><b class="meetup-number"></b><span class="meetup-name"></span></span>
-        <span class="meetup-date"></span>
+        <span class="presentation-text"><b class="presentation-title"></b><span class="presentation-detail"></span></span>
+        <span class="presentation-date"></span>
       </a>
     </li>
+  </template>
+
+  <!-- Added next to WoT CG meetups, links to the meetup folder. -->
+  <template id="github-template">
+    <a class="presentation-github" target="_blank" rel="noopener" title="Meetup folder on GitHub">
+      <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>
+    </a>
   </template>
 </body>
 </html>

@@ -1,4 +1,4 @@
-# Open-source projects. Field reference: Adopters/README.md
+# Open-source projects that use WoT. Field reference: Adopters/README.md
 
 - name: Eclipse Thingweb
   kind: Implementation
@@ -43,18 +43,6 @@
       link: https://www.w3.org/WoT/developers/tools
   verified: 2026-12
 
-- name: Eclipse EdiTDor
-  kind: Tool
-  projects:
-    - title: Editor for Thing Descriptions and Thing Models
-      description: Web-based tool for creating, editing and validating them
-  sources:
-    - label: Repository on GitHub
-      link: https://github.com/eclipse-editdor/editdor
-    - label: W3C WoT developer tools
-      link: https://www.w3.org/WoT/developers/tools
-  verified: 2026-12
-
 - name: Eclipse LMOS
   kind: Built on WoT
   projects:
@@ -92,17 +80,6 @@
   sources:
     - label: Repository on GitHub
       link: https://github.com/hiveot/hub
-  verified: 2026-12
-
-- name: hololinked
-  kind: Implementation
-  projects:
-    - title: Python framework for scientific instruments
-      description: Lab instruments and data acquisition are exposed as Things with WoT Thing Descriptions
-  meetups: [22]
-  sources:
-    - label: Repository on GitHub
-      link: https://github.com/hololinked-dev/hololinked
   verified: 2026-12
 
 - name: OpenFlexure / LabThings
@@ -149,19 +126,6 @@
       link: https://www.w3.org/WoT/developers/tools
   verified: 2026-12
 
-- name: UA Edge Translator
-  kind: Built on WoT
-  projects:
-    - title: Protocol translator to OPC UA
-      description: Translates proprietary protocols such as Modbus and LoRaWAN to OPC UA, configured with WoT Thing Descriptions
-  meetups: [29]
-  sources:
-    - label: Repository on GitHub
-      link: https://github.com/OPCFoundation/UA-EdgeTranslator
-    - label: W3C WoT developer tools
-      link: https://www.w3.org/WoT/developers/tools
-  verified: 2026-12
-
 - name: Node-RED Node Generator
   kind: Tool
   projects:
@@ -187,15 +151,16 @@
       link: https://www.w3.org/WoT/developers/tools
   verified: 2026-12
 
-- name: WoT Wrench
-  kind: Tool
+- name: ERIA Project
+  kind: Built on WoT
   projects:
-    - title: Web app for controlling and debugging WoT devices
-      description: Reads a device's Thing Description and lets you use its properties, actions and events
-  meetups: [21]
+    - title: go-wot
+      description: WoT implementation in Go, with WoT Discovery over DNS-SD
+    - title: ERIA gateways
+      description: Home automation gateways, such as for KNX, Reolink cameras and Téléinfo energy meters, built on go-wot
   sources:
-    - label: Repository on Codeberg
-      link: https://codeberg.org/jaller94/wot-wrench
-    - label: W3C WoT developer tools
-      link: https://www.w3.org/WoT/developers/tools
+    - label: go-wot repository on GitHub
+      link: https://github.com/project-eria/go-wot
+    - label: ERIA KNX gateway repository on GitHub
+      link: https://github.com/project-eria/gateway-knx
   verified: 2026-12

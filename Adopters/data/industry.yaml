@@ -1,28 +1,32 @@
-# Industry: companies that use WoT. Field reference: Adopters/README.md
+# Companies that use WoT. Field reference: Adopters/README.md
 
 - name: Siemens
   solutions:
-    - title: sayWoT!
-      description: Platform for building IoT solutions with the Web of Things, used to integrate devices into Siemens software
+    - title: ONEconnectivity
+      description: Formerly sayWoT!; platform for building IoT solutions with the Web of Things, used to integrate devices into Siemens software
     - title: Desigo CC
       description: Building management platform; devices are integrated with WoT
     - title: Building X
-      description: Building platform; devices are onboarded with WoT Thing Models
+      description: Building platform; devices are onboarded and represented with the Web of Things
+    - title: SENTRON
+      description: Power monitoring and measuring devices that come with WoT Thing Descriptions
+    - title: SIRIUS
+      description: Industrial controls product line, such as contactors, motor starters and soft starters, that uses the Web of Things
   contributions:
-    - title: Eclipse Thingweb node-wot
-      description: Open-source WoT implementation in TypeScript
-    - title: WoT BACnet Binding
-      description: Describes BACnet devices with Thing Descriptions
-    - title: TD Playground
-      description: Online tool for validating Thing Descriptions
+    - title: Eclipse Thingweb
+      description: Open-source WoT implementations and tools
     - title: Thing Model Catalog
       description: Open-source catalog of Thing Models from different manufacturers
-  meetups: [6, 12, 20, 29, 30, 31]
+  meetups: [6, 12, 20, 29, 30, 31, 34]
   sources:
-    - label: sayWoT! by evosoft
+    - label: ONEconnectivity (formerly sayWoT!) by evosoft
       link: https://www.evosoft.com/en/?p=11322
     - label: Desigo CC
       link: https://www.siemens.com/global/en/products/buildings/building-management/desigo-cc.html
+    - label: SENTRON measuring devices
+      link: https://www.siemens.com/en-us/products/sentron/sentron-measuring-devices/
+    - label: SIRIUS industrial controls
+      link: https://www.siemens.com/global/en/products/automation/industrial-controls/sirius.html
     - label: Siemens press release on IoT interoperability with Microsoft
       link: https://press.siemens.com/global/en/pressrelease/siemens-enters-collaboration-microsoft-enhance-iot-interoperability-buildings
   verified: 2026-12
@@ -92,14 +96,18 @@
   solutions:
     - title: SICK LiveConnect
       description: Sensor-to-cloud service with a Thing Description directory at the edge and onboarding of devices to Azure
+    - title: SICK ConnectX
+      description: Integration software that connects sensors to IT, edge and cloud systems over MQTT, OPC UA, IO-Link and CoLa; uses the Web of Things
   meetups: [5]
   sources:
+    - label: SICK ConnectX
+      link: https://www.sick.com/us/en/catalog/products/digital-services-and-software/integration-software/sick-connectx/c/g584460
     - label: TPAC 2024 WoT adoption demos
       link: https://www.w3.org/2024/09/TPAC/demo-wot-summary.html
   verified: 2026-12
 
 - name: Schaeffler
-  contributions:
+  solutions:
     - title: Digital twins of Schaeffler products
       description: WoT is used as the data model for the APIs of the products' digital twins
   meetups: [8]
@@ -141,7 +149,7 @@
   solutions:
     - title: bxInsight
       description: Smart heating and submetering platform; its devices are described by WoT Thing Models in Eclipse Ditto
-  meetups: [19]
+  meetups: [1, 19]
   sources:
     - label: beyonnex.io products
       link: https://beyonnex.io/en/products
@@ -200,13 +208,8 @@
 
 - name: Bertrandt
   solutions:
-    - title: WIP
-  verified: 2026-12
-
-- name: Müller-BBM
-  solutions:
-    - title: WIP
-  verified: 2026-12
+    - title: Job opening that mentioned the Web of Things
+  verified: 2024-11
 
 - name: archeion
   contributions:

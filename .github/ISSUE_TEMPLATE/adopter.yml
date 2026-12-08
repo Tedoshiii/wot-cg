@@ -5,11 +5,14 @@
 #   Section       -> the data file (Industry: industry.yaml, Research: research.yaml,
 #                    Standard development organization: standard-development-organizations.yaml,
 #                    Open-source project: open-source.yaml)
-#   Solutions, Contributions, Projects -> the list with the same name; each line "Name: description"
+#   Products and solutions, Contributions, Standards and specifications, Projects -> solutions, contributions,
+#                    standards, projects; each line "Name: description"
 #                    becomes { title, description }
 #   Sources       -> sources; each line "Label: link" becomes { label, link } (split before "http")
-#   Meetups       -> meetups; take the number from a Meetups README link (#meetup-<n>), or find the
-#                    meetup whose metadata.yaml has that youtube_url
+#   Public presentations -> a WoT CG meetup link goes to meetups: take the number from a Meetups
+#                    README link (#meetup-<n>), or find the meetup whose metadata.yaml has that
+#                    youtube_url. Any other line "Title (YYYY-MM): link" becomes a presentations
+#                    item { title, date, link }
 # In the issue body each field appears as "### <label>" followed by the answer, or "_No response_".
 name: Become a WoT adopter
 description: Get your company, organization or project listed on the WoT Adopters page.
@@ -55,7 +58,7 @@ body:
   - type: textarea
     id: solutions
     attributes:
-      label: Solutions (companies only)
+      label: Products and solutions (companies only)
       description: |
         Commercial products, services or platforms that use WoT. One per line, written as `Name: short description`.
       placeholder: |
@@ -67,22 +70,33 @@ body:
   - type: textarea
     id: contributions
     attributes:
-      label: Contributions (companies only)
+      label: Contributions (companies and research)
       description: |
-        Work you give to the WoT ecosystem, such as open-source code or specifications. One per line, written as `Name: short description`.
+        Work you give to the WoT ecosystem, such as open-source software, ontologies or specifications. One per line, written as `Name: short description`.
       placeholder: |
         Example Library: Open-source WoT library for embedded devices
     validations:
       required: false
 
   - type: textarea
+    id: standards
+    attributes:
+      label: Standards and specifications (standard development organizations only)
+      description: |
+        Your standards and specifications that build on WoT. One per line, written as `Name: short description`.
+      placeholder: |
+        Example Standard: Device descriptions based on the WoT Thing Description
+    validations:
+      required: false
+
+  - type: textarea
     id: projects
     attributes:
-      label: Projects (research, standard development organizations and open source only)
+      label: Projects (research and open source only)
       description: |
-        How you use WoT. One per line, written as `Name: short description`.
+        Research: named research projects, such as EU-funded projects, with their funding and years. Open source: how your project uses WoT. One per line, written as `Name: short description`.
       placeholder: |
-        Example Project: Digital twins described with WoT Thing Models
+        Example Project: Horizon Europe project, 2024–2027, on digital twins described with WoT Thing Models
     validations:
       required: false
 
@@ -99,14 +113,14 @@ body:
       required: true
 
   - type: textarea
-    id: meetups
+    id: presentations
     attributes:
-      label: Related WoT CG meetups
+      label: Public presentations
       description: |
-        If you presented at a WoT CG meetup, a link to it, one per line. Use the YouTube recording, or the meetup's entry in the [Meetups README](https://github.com/w3c-cg/wot-cg/tree/main/Meetups) if there is no recording.
+        Public talks about your WoT use, one per line. For a WoT CG meetup, paste its YouTube recording, or its entry in the [Meetups README](https://github.com/w3c-cg/wot-cg/tree/main/Meetups) if there is no recording. For other talks, such as conference presentations or webinars, write `Title (YYYY-MM): link`.
       placeholder: |
-        https://www.youtube.com/watch?v=...
         https://github.com/w3c-cg/wot-cg/tree/main/Meetups#meetup-<number>
+        Example Conference talk on our WoT gateway (2026-05): https://example.com/talk
     validations:
       required: false
 

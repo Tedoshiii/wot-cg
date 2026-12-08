@@ -2,34 +2,48 @@
 
 - name: Technical University of Munich
   projects:
-    - title: Interactable digital twins for robots
-      description: Connects the CoppeliaSim robotics simulator to WoT through node-wot
     - title: HoloWoT
-      description: Mixed reality app for interacting with WoT devices, with the open-source WoT.Net library
-    - title: Cyber-physical multi-agent systems
-      description: Framework that connects multi-agent systems to physical devices through WoT
+      description: Mixed reality app for interacting with WoT devices through HoloLens headsets
+  contributions:
+    - title: WoT.Net
+      description: Open-source .NET library for consuming WoT Things, used by HoloWoT
+    - title: RobWoT
+      description: Interactable digital twins for robots, connecting the CoppeliaSim robotics simulator to WoT through node-wot
+    - title: WoMAT
+      description: Web of Multi-Agent Things, a framework that connects multi-agent systems to physical devices through WoT
   meetups: [12, 24, 33]
   sources:
-    - label: HoloWoT paper in the ACM Digital Library
-      link: https://dl.acm.org/doi/pdf/10.1145/3652620.3688243
+    - label: TUM Professorship for Embedded Systems and Internet of Things, WoT research
+      link: https://www.ce.cit.tum.de/esi/forschung/interoperability-of-industrial-iot-systems/
+    - label: WoT.Net repository on GitHub
+      link: https://github.com/tum-esi/WoT.Net
+    - label: RobWoT repository on GitHub
+      link: https://github.com/tum-esi/RobWoT
+    - label: WoMAT (Web of Multi-Agent Things) repository on GitHub
+      link: https://github.com/tum-esi/WoMAT
   verified: 2026-12
 
 - name: University of Bologna
   projects:
+    - title: ZONIA
+      description: Zero-trust oracle network that brings WoT device data to blockchains
+    - title: ZONIA-MC
+      description: Multi-chain version of ZONIA, funded by NGI TrustChain, with archeion
+  contributions:
     - title: Structural health monitoring with WoT
       description: Large-scale IoT monitoring systems that use WoT to integrate fragmented data sources
     - title: Digital twins from WoT systems
       description: Frameworks that generate digital twins from running WoT systems
-    - title: ZONIA
-      description: Zero-trust oracle network that brings WoT device data to blockchains
   meetups: [18, 32]
   sources:
     - label: "ZONIA: a Zero-Trust Oracle System for Blockchain IoT Applications (paper)"
       link: https://www.researchgate.net/publication/384929481_ZONIA_a_Zero-Trust_Oracle_System_for_Blockchain_IoT_Applications
+    - label: ZONIA-MC on NGI TrustChain
+      link: https://trustchain.ngi.eu/zonia-mc/
   verified: 2026-12
 
 - name: Universidad Politécnica de Madrid
-  projects:
+  contributions:
     - title: WoTDT ontology
       description: Ontology for describing digital twins, using WoT to describe and locate their metadata
   meetups: [16]
@@ -37,30 +51,36 @@
 
 - name: University of Bremen
   projects:
+    - title: NAMIB
+      description: Network Access Makes IoT Better; delegated device authorization for constrained devices using WoT
+  contributions:
     - title: dart_wot
       description: WoT framework for Dart and Flutter, for example to run WoT consumers on smartphones; part of Eclipse Thingweb
   meetups: [4]
   sources:
+    - label: NAMIB project description (PDF)
+      link: https://www.szi.uni-bremen.de/wp-content/uploads/2020/01/namib.pdf
     - label: dart_wot repository on GitHub
       link: https://github.com/eclipse-thingweb/dart_wot
   verified: 2026-12
 
 - name: University of St. Gallen
   projects:
-    - title: Web-scale agents with WoT
-      description: Autonomous agents that find and use devices through their WoT Thing Descriptions
-    - title: No-code agent IDE
-      description: Web-based environment where domain experts build IoT applications without code
+    - title: IntellIoT
+      description: Horizon 2020 project, 2020–2023; web-scale agents that use devices through their WoT Thing Descriptions, and a no-code agent IDE for domain experts
+  contributions:
+    - title: wot-td-java
+      description: Java library for W3C WoT Thing Descriptions
   meetups: [7]
   sources:
-    - label: "Towards Hypermedia Environments for Adaptive Coordination in Industrial Automation (paper, 2024)"
-      link: https://arxiv.org/pdf/2406.17816
-    - label: Domain-Expert Configuration of Hypermedia Multi-Agent Systems (paper)
-      link: https://www.alexandria.unisg.ch/server/api/core/bitstreams/1409bbdb-e830-49ab-a3bd-3576960153b0/content
+    - label: IntellIoT on CORDIS
+      link: https://cordis.europa.eu/project/id/957218
+    - label: wot-td-java repository on GitHub
+      link: https://github.com/Interactions-HSG/wot-td-java
   verified: 2026-12
 
 - name: University of Bath
-  projects:
+  contributions:
     - title: OpenFlexure Microscope
       description: Open-source, 3D-printed microscope controlled through LabThings
     - title: LabThings
@@ -74,7 +94,7 @@
   verified: 2026-12
 
 - name: FAU Erlangen-Nürnberg
-  projects:
+  contributions:
     - title: BLAST
       description: Block-based visual programming for WoT devices
   meetups: [27]
@@ -86,7 +106,7 @@
   verified: 2026-12
 
 - name: Fraunhofer IIS
-  projects:
+  contributions:
     - title: Semantic middleware for WoT and Solid
       description: Combines WoT Thing Descriptions with Solid data storage; deployed at Munich Airport
   meetups: [17]
@@ -94,10 +114,15 @@
 
 - name: National Technical University of Athens (NETMODE)
   projects:
+    - title: NEPHELE
+      description: Horizon Europe project, 2022–2025, in which VOStack was developed
+  contributions:
     - title: VOStack
       description: IoT virtualization stack that wraps WoT Things in Virtual Objects; now an Eclipse project
   meetups: [28]
   sources:
+    - label: NEPHELE on CORDIS
+      link: https://cordis.europa.eu/project/id/101070487
     - label: VOStack repository on Eclipse GitLab
       link: https://gitlab.eclipse.org/eclipse/vostack/vostack
   verified: 2026-12

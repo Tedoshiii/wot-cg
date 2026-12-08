@@ -22,5 +22,9 @@
   link: https://w3c.github.io/wot-binding-templates/bindings/protocols/lorawan/index.html
 - name: OPC UA
   link: https://reference.opcfoundation.org/specs/OPC-10101
-- name: OPC Classic
-  link: https://github.com/w3c/wot-binding-templates#publications
+- name: OPC DA
+  link: https://w3c.github.io/wot-binding-templates/bindings/protocols/opcda/index.html
+- name: OPC HDA
+  link: https://w3c.github.io/wot-binding-templates/bindings/protocols/opchda/index.html
+- name: OPC A&E
+  link: https://w3c.github.io/wot-binding-templates/bindings/protocols/opcae/index.html

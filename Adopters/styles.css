@@ -2,7 +2,6 @@
   --ink: #1b2430;
   --muted: #5d6876;
   --line: #e2e7ed;
-  --line-strong: #cfd6de;
   --bg: #f6f8fa;
   --surface: #fff;
   --logo-bg: #edf1f5;
@@ -65,7 +64,7 @@ a { color: var(--link); }
 }
 .hero-label { margin: 8px 0 0; font-size: 18px; }
 
-/* Accent color of the section header, tile hover and popup */
+/* Accent color of each section: header, tile hover and popup */
 
 [data-group="industry"] { --accent: var(--c-industry); }
 [data-group="sdo"]      { --accent: var(--c-sdo); }
@@ -117,8 +116,8 @@ a { color: var(--link); }
   flex: none;
   display: grid;
   place-items: center;
-  width: 20px;
-  height: 20px;
+  width: 24px;
+  height: 24px;
   padding: 0;
   border: 0;
   border-radius: 50%;
@@ -157,7 +156,7 @@ a { color: var(--link); }
   cursor: pointer;
 }
 .chev:hover { background: var(--on-accent-hover); }
-/* Arrow made from two borders of a rotated square */
+/* Arrow made from two borders of a rotated square. */
 .chev::before {
   content: "";
   width: 7px;
@@ -179,9 +178,10 @@ a { color: var(--link); }
   white-space: nowrap;
 }
 .head-link:hover { text-decoration: underline; opacity: 1; }
-.has-link .chev { margin-left: -4px; }
+/* The link takes the free space, so the arrow stays at the far right like in the other sections. */
+.has-link .chev { margin-left: 0; }
 
-/* Collapsing animates the grid row from 1fr to 0fr */
+/* Collapsing animates the grid row from 1fr to 0fr. */
 
 .panel-body {
   display: grid;
@@ -257,7 +257,7 @@ a { color: var(--link); }
   place-items: center;
   min-height: 58px;
   padding: 8px 12px;
-  border: 1px dashed var(--line-strong);
+  border: 1px solid var(--line);
   border-radius: 10px;
   color: var(--muted);
   font-size: 14px;
@@ -283,21 +283,23 @@ a { color: var(--link); }
 .pair > [data-group="oss"] { flex-grow: 3; }
 .pair > .panel.is-collapsed { flex-grow: 1; }
 
-/* Collapsed next to an open one: vertical strip (not on phones, they stack) */
+/* A collapsed section next to an open one becomes a vertical strip (not on phones, where they stack). */
 @media (min-width: 761px) {
   .pair > .panel.is-strip { flex-grow: 0; min-width: 56px; }
   .is-strip .panel-head {
-    flex: 1;
+    flex: 1 0 auto;
     flex-direction: row-reverse;
     justify-content: flex-start;
     writing-mode: vertical-rl;
     transform: rotate(180deg);
     padding: 18px 0;
   }
-  .is-strip .panel-title { white-space: normal; text-align: start; line-height: 1.5; }
+  /* One line, never shortened: the pair grows taller if the open section is shorter than the title. */
+  .is-strip .panel-title { flex: none; overflow: visible; text-overflow: clip; }
   .is-strip .chev { margin: 0; margin-inline-end: auto; }
   .is-strip .chev::before { transform: rotate(135deg); }
   .is-strip .panel-body { display: none; }
+  .is-strip .head-link { display: none; }
 }
 
 /* Footer and tooltip */
@@ -418,16 +420,19 @@ a { color: var(--link); }
 
 .detail-list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
 
-.project {
+.item {
   padding: 12px 18px;
   border: 1px solid var(--line);
   border-radius: 10px;
   background: var(--bg);
 }
-.project-title { display: block; font-weight: 600; }
-.project-desc { display: block; margin-top: 2px; color: var(--muted); font-size: 13px; }
+.item-title { display: block; font-weight: 600; }
+.item-desc { display: block; margin-top: 2px; color: var(--muted); font-size: 13px; }
 
-.meetup {
+.presentation-row { display: flex; gap: 8px; }
+.presentation {
+  flex: 1;
+  min-width: 0;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -438,12 +443,24 @@ a { color: var(--link); }
   text-decoration: none;
   transition: border-color 150ms, background 150ms;
 }
-.meetup:hover { border-color: var(--accent); background: var(--bg); }
-.meetup svg { flex: none; color: var(--muted); }
-.meetup-title { flex: 1; min-width: 0; }
-.meetup-number { font-weight: 500; }
-.meetup-name { color: var(--muted); }
-.meetup-date { flex: none; color: var(--muted); font-size: 13px; }
+.presentation:hover { border-color: var(--accent); background: var(--bg); }
+.presentation svg { flex: none; color: var(--muted); }
+.presentation-text { flex: 1; min-width: 0; }
+.presentation-title { font-weight: 500; }
+.presentation-detail { color: var(--muted); }
+.presentation-date { flex: none; color: var(--muted); font-size: 13px; }
+/* GitHub square next to a meetup, as tall as the meetup box. */
+.presentation-github {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--muted);
+  transition: border-color 150ms, background 150ms, color 150ms;
+}
+.presentation-github:hover { border-color: var(--accent); background: var(--bg); color: var(--ink); }
 
 .detail-verified { margin: 24px 0 0; color: var(--muted); font-size: 12.5px; }
 
@@ -451,7 +468,7 @@ a { color: var(--link); }
 .source-list a { text-decoration: none; }
 .source-list a:hover { text-decoration: underline; }
 
-/* Phone view */
+/* Phones */
 
 @media (max-width: 760px) {
   .hero-title { font-size: 30px; }
@@ -464,6 +481,8 @@ a { color: var(--link); }
   .grid { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; padding: 12px; }
   .grid--bindings { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
   .tile-name { -webkit-line-clamp: 4; }
+  .presentation { padding: 12px 14px; }
+  .presentation-github { width: 40px; }
   .detail-head { gap: 12px; padding: 18px; }
   .detail-logo { width: 52px; height: 52px; }
   .detail-body { padding: 4px 18px 18px; }

@@ -1,8 +1,8 @@
 import { load as parseYaml } from './vendor/js-yaml.mjs';
 import { tileLabel, initials } from './labels.js';
-import { loadMeetup, meetupFolderUrl, formatMonth } from './meetups.js';
+import { loadMeetup, meetupFolderUrl } from './meetups.js';
 
-// data-group in index.html -> data file
+// data-group in index.html -> data file.
 const FILES = {
   industry: 'data/industry.yaml',
   sdo: 'data/standard-development-organizations.yaml',
@@ -19,6 +19,8 @@ const GROUP_LABELS = {
   oss: 'Open-source project',
   research: 'Research organization',
 };
+// Lists of titled items, each shown in the popup section with the same name.
+const ITEM_LISTS = ['solutions', 'standards', 'projects', 'contributions'];
 
 const isEmbedded = window.parent !== window;
 const byId = id => document.getElementById(id);
@@ -34,6 +36,14 @@ function sectionOf(group) {
   return document.querySelector(`.panel[data-group="${group}"]`);
 }
 
+// "2026-11" or "2026-11-07" -> "November 2026", or "Nov 2026" with length 'short'.
+// Returns '' if it isn't a date.
+function formatMonth(date, length = 'long') {
+  const [year, month] = String(date ?? '').trim().split('-').map(Number);
+  if (!year || !month) return '';
+  return new Date(year, month - 1).toLocaleDateString('en-US', { month: length, year: 'numeric' });
+}
+
 async function loadList(file) {
   const res = await fetch(file);
   if (!res.ok) throw new Error(`${file}: ${res.status}`);
@@ -45,18 +55,11 @@ async function loadAdopters(group) {
   return adopters.sort((a, b) => tileLabel(a.name).localeCompare(tileLabel(b.name), undefined, { sensitivity: 'base' }));
 }
 
-// "2026-11" or "2026-11-07" -> "November 2026", '' if it isn't a date
-function monthYear(date) {
-  const [year, month] = String(date ?? '').trim().split('-').map(Number);
-  if (!year || !month) return '';
-  return new Date(year, month - 1).toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
-}
-
 async function showLastUpdated() {
   try {
     const res = await fetch(LAST_UPDATED_FILE);
     if (!res.ok) return;
-    const date = monthYear(await res.text());
+    const date = formatMonth(await res.text());
     if (!date) return;
     byId('updated').textContent = date;
     byId('updated-note').hidden = false;
@@ -73,27 +76,16 @@ function createTile(adopter, group) {
   return tile;
 }
 
-function fillSection(group, adopters) {
-  sectionOf(group).querySelector('.grid').append(...adopters.map(a => createTile(a, group)));
+function createBinding(binding) {
+  const card = fromTemplate('binding-template');
+  card.href = binding.link;
+  card.textContent = binding.name;
+  return card;
 }
 
-function fillBindings(bindings) {
-  const cards = bindings.map(b => {
-    const card = document.createElement('a');
-    card.className = 'binding';
-    card.href = b.link;
-    card.target = '_blank';
-    card.rel = 'noopener';
-    card.textContent = b.name;
-    return card;
-  });
-  sectionOf('bindings').querySelector('.grid').append(...cards);
-}
-
-function updateCounts() {
-  for (const section of document.querySelectorAll('.panel')) {
-    section.querySelector('.count').textContent = section.querySelector('.grid').children.length;
-  }
+function fillSection(group, cards) {
+  sectionOf(group).querySelector('.grid').append(...cards);
+  sectionOf(group).querySelector('.count').textContent = cards.length;
 }
 
 // Collapsing sections. The animation is done in CSS.
@@ -101,7 +93,7 @@ function updateCounts() {
 function toggleSection(section) {
   const collapsed = section.classList.toggle('is-collapsed');
   section.querySelector('.chev').setAttribute('aria-expanded', String(!collapsed));
-  // inert keeps the hidden tiles out of the tab order
+  // inert keeps the hidden tiles out of the tab order.
   section.querySelector('.panel-body').inert = collapsed;
   hideTooltip();
   updatePairLayout();
@@ -155,7 +147,7 @@ function setUpTooltips() {
     button.addEventListener('mouseleave', hideTooltip);
     button.addEventListener('focus', () => showTooltip(button));
     button.addEventListener('blur', hideTooltip);
-    // Enter/Space (detail is 0) toggles it, a mouse click always shows it.
+    // Enter or Space (detail is 0) toggles it, a mouse click always shows it.
     button.addEventListener('click', e => {
       if (e.detail === 0 && tooltipButton === button) hideTooltip();
       else showTooltip(button);
@@ -169,37 +161,63 @@ function setUpTooltips() {
 
 // Popup
 
-function createProject(project) {
-  const item = fromTemplate('project-template');
-  item.querySelector('.project-title').textContent = project.title;
-  const desc = item.querySelector('.project-desc');
-  desc.textContent = project.description ?? '';
-  desc.hidden = !project.description;
-  return item;
+function createItem(item) {
+  const li = fromTemplate('item-template');
+  li.querySelector('.item-title').textContent = item.title;
+  const desc = li.querySelector('.item-desc');
+  desc.textContent = item.description ?? '';
+  desc.hidden = !item.description;
+  return li;
 }
 
 function createSource(source) {
-  const item = fromTemplate('source-template');
-  const link = item.querySelector('a');
+  const li = fromTemplate('source-template');
+  const link = li.querySelector('a');
   link.href = source.link;
   link.textContent = `${source.label} ↗`;
-  return item;
+  return li;
 }
 
-// Links to the meetup folder until metadata.yaml has loaded, then to the video.
-function createMeetup(number) {
-  const item = fromTemplate('meetup-template');
-  const link = item.querySelector('.meetup');
-  link.href = meetupFolderUrl(number);
-  item.querySelector('.meetup-number').textContent = `Meetup ${number}`;
+// One row in "Public presentations". The date (YYYY-MM or YYYY-MM-DD) is kept for sorting.
+function createPresentation(title, detail, date, link) {
+  const li = fromTemplate('presentation-template');
+  li.querySelector('.presentation').href = link;
+  li.querySelector('.presentation-title').textContent = title;
+  li.querySelector('.presentation-detail').textContent = detail ? ` · ${detail}` : '';
+  li.querySelector('.presentation-date').textContent = formatMonth(date, 'short');
+  li.dataset.date = date ?? '';
+  return li;
+}
 
-  loadMeetup(number).then(meetup => {
-    if (!meetup) return;
-    if (meetup.title) item.querySelector('.meetup-name').textContent = ` · ${meetup.title}`;
-    item.querySelector('.meetup-date').textContent = formatMonth(meetup.date);
-    if (meetup.url) link.href = meetup.url;
+// A WoT CG meetup links to its YouTube recording, or to its GitHub folder if there is none.
+// The square next to it always links to the GitHub folder.
+function createMeetup(number, meetup) {
+  const folder = meetupFolderUrl(number);
+  const li = createPresentation(`Meetup ${number}`, meetup?.title, meetup?.date, meetup?.url ?? folder);
+  const github = fromTemplate('github-template');
+  github.href = folder;
+  github.setAttribute('aria-label', `Meetup ${number} on GitHub`);
+  li.append(github);
+  return li;
+}
+
+// Meetups and other presentations, newest first. The meetups are listed by number until their
+// metadata has loaded, then the list is rebuilt with their titles and dates.
+function fillPresentations(adopter) {
+  const numbers = [...(adopter.meetups ?? [])].sort((a, b) => b - a);
+  const fill = meetups => {
+    const items = [
+      ...numbers.map((n, i) => createMeetup(n, meetups[i])),
+      ...(adopter.presentations ?? []).map(p => createPresentation(p.title, null, String(p.date), p.link)),
+    ];
+    fillPopupList('detail-presentations', items.sort((a, b) => b.dataset.date.localeCompare(a.dataset.date)));
+  };
+  fill([]);
+  if (numbers.length === 0) return;
+  Promise.all(numbers.map(loadMeetup)).then(meetups => {
+    // Skip if the popup has been closed or another one opened in the meantime.
+    if (popup.open && byId('detail-name').textContent === adopter.name) fill(meetups);
   });
-  return item;
 }
 
 // Empty lists hide their section.
@@ -217,12 +235,12 @@ function openPopup(adopter, group) {
   byId('detail-tag').textContent = adopter.kind ?? '';
   byId('detail-tag').hidden = !adopter.kind;
 
-  fillPopupList('detail-solutions', (adopter.solutions ?? []).map(createProject));
-  fillPopupList('detail-contributions', (adopter.contributions ?? []).map(createProject));
-  fillPopupList('detail-projects', (adopter.projects ?? []).map(createProject));
-  fillPopupList('detail-meetups', (adopter.meetups ?? []).map(createMeetup));
+  // Research entries only list named research projects there.
+  byId('detail-projects').querySelector('h3').textContent = group === 'research' ? 'Research projects' : 'Projects';
+  for (const list of ITEM_LISTS) fillPopupList(`detail-${list}`, (adopter[list] ?? []).map(createItem));
+  fillPresentations(adopter);
   fillPopupList('detail-sources', (adopter.sources ?? []).map(createSource));
-  const verified = monthYear(adopter.verified);
+  const verified = formatMonth(adopter.verified);
   byId('detail-verified').textContent = verified && `Last verified ${verified}`;
   byId('detail-verified').hidden = !verified;
 
@@ -280,9 +298,8 @@ async function start() {
     return;
   }
 
-  groups.forEach((group, i) => fillSection(group, adopters[i]));
-  fillBindings(bindings);
-  updateCounts();
+  groups.forEach((group, i) => fillSection(group, adopters[i].map(a => createTile(a, group))));
+  fillSection('bindings', bindings.map(createBinding));
 
   setUpSectionHeaders();
   setUpTooltips();
